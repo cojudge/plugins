@@ -24,6 +24,14 @@
       "source": "cojudge/leetcode-1000",
       "version": "1.1.0",
       "problems": 950
+    },
+    {
+      "id": "cses",
+      "name": "CSES Problem Set",
+      "description": "394 problems from the CSES Problem Set as stdin/stdout problems, organised by section from introductory to additional problems, each with original tests, a reference solution and an editorial.",
+      "source": "cojudge/cses",
+      "version": "0.2.0",
+      "problems": 394
     }
   ]
 }
