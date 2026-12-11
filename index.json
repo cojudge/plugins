@@ -30,7 +30,7 @@
       "name": "CSES Problem Set",
       "description": "394 problems from the CSES Problem Set as stdin/stdout problems, organised by section from introductory to additional problems, each with original tests, a reference solution and an editorial.",
       "source": "cojudge/cses",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "problems": 394
     }
   ]
