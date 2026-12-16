@@ -33,5 +33,28 @@
       "version": "0.2.1",
       "problems": 394
     }
+  ],
+  "runtimes": [
+    {
+      "id": "runtime-java",
+      "name": "Java runtime (Temurin 25)",
+      "description": "Eclipse Temurin JDK 25: run and judge Java without Docker. Requires Cojudge 0.13.0 or newer (older versions install it but keep using Docker).",
+      "source": "cojudge/runtime-java",
+      "version": "25.0.5"
+    },
+    {
+      "id": "runtime-cpp",
+      "name": "C++ runtime (Zig 0.17.1 / Clang)",
+      "description": "Compile and run C++ without Docker, using Zig as a self-contained Clang toolchain. Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.13.0 or newer.",
+      "source": "cojudge/runtime-cpp",
+      "version": "0.17.1"
+    },
+    {
+      "id": "runtime-python",
+      "name": "Python runtime (CPython 3.11)",
+      "description": "Run Python without Docker, using a portable CPython 3.11 build (python-build-standalone). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.13.0 or newer.",
+      "source": "cojudge/runtime-python",
+      "version": "3.11.18"
+    }
   ]
 }
