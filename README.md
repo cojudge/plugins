@@ -1,28 +1,63 @@
-# Cojudge problem packs
+# Cojudge plugins
 
-Problem packs (plugins) add problems and courses to
-[Cojudge](https://github.com/cojudge/cojudge). A pack is just a GitHub repo,
-public or private. This repo holds the catalog of public packs (`index.json`),
-which Cojudge shows on its **Plugins → Explore** page and in
+Plugins extend [Cojudge](https://github.com/cojudge/cojudge). There are two
+kinds:
+
+- **Problem packs** add problems and courses.
+- **Runtimes** add a language toolchain so code runs on your computer without
+  Docker.
+
+A plugin is just a GitHub repo, public or private. This repo holds the catalog
+of public plugins (`index.json`: packs under `plugins`, runtimes under
+`runtimes`), which Cojudge shows on its **Plugins → Explore** page and in
 `cojudge plugin search`.
 
-## Official packs
+## Official problem packs
 
 | Pack | Install | Problems |
 |---|---|---|
 | [Basic 50](https://github.com/cojudge/basic-50) | `cojudge plugin install basic-50` | 50 beginner problems: if/else, loops, arrays, strings, recursion |
 | [NeetCode 250](https://github.com/cojudge/neetcode-250) | `cojudge plugin install neetcode-250` | NeetCode 150 plus 100 more |
 | [LeetCode 1000](https://github.com/cojudge/leetcode-1000) | `cojudge plugin install leetcode-1000` | 950-problem archive grouped by pattern |
+| [CSES Problem Set](https://github.com/cojudge/cses) | `cojudge plugin install cses` | 394 stdin/stdout problems from the CSES Problem Set |
+
+## Official runtimes
+
+Without a runtime plugin, Cojudge runs code in Docker. With one installed and
+enabled, that language runs directly on your computer using the toolchain the
+plugin downloads. Nothing needs to be installed beforehand: no JDK, compiler
+or Python.
+
+| Runtime | Install | Toolchain |
+|---|---|---|
+| [Java](https://github.com/cojudge/runtime-java) | `cojudge plugin install runtime-java` | Eclipse Temurin JDK 25 (about 130 MB download) |
+| [C++](https://github.com/cojudge/runtime-cpp) | `cojudge plugin install runtime-cpp` | Zig 0.17.1 as a self-contained Clang (about 55 MB) |
+| [Python](https://github.com/cojudge/runtime-python) | `cojudge plugin install runtime-python` | Portable CPython 3.11 (about 30 MB) |
+
+- Requires Cojudge 0.13.0 or newer. Older versions install a runtime but keep
+  using Docker.
+- Answers are checked by Java code, so `runtime-cpp` and `runtime-python` also
+  install `runtime-java`.
+- Each language has a Local/Docker switch in the editor. Local runs aren't
+  sandboxed and don't report memory use, and the debugger still needs Docker.
+- Other languages (Go, Rust, TypeScript, C#, PHP) still use Docker.
+
+Runtime plugins are built into Cojudge per language, so they aren't something
+you can create for a new language yourself. See
+[`docs/PLUGINS.md`](https://github.com/cojudge/cojudge/blob/main/docs/PLUGINS.md#runtime-plugins-run-code-without-docker)
+for the format.
+
+## Managing plugins
 
 You can also install from the **Plugins** page in Cojudge (plug icon next to
-the Playground button). Installed packs work offline.
+the Playground button). Installed plugins work offline.
 
 ```bash
 cojudge plugin list                 # what's installed
-cojudge plugin disable <id>         # hide a pack, keep its files
+cojudge plugin disable <id>         # turn a plugin off, keep its files
 cojudge plugin enable <id>
 cojudge plugin upgrade [id]         # update to the latest release
-cojudge plugin uninstall <id>       # your progress is kept
+cojudge plugin uninstall <id>       # your progress on a pack's problems is kept
 ```
 
 ## Create your own problem set
