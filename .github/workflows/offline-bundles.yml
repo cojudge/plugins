@@ -17,7 +17,7 @@ on:
       cojudge-ref:
         description: cojudge/cojudge ref providing `plugin pack`
         type: string
-        default: feat/offline-plugin-install
+        default: main
 
 permissions:
   contents: write
