@@ -221,7 +221,7 @@ entry; share the `owner/repo` with your team instead.
 
 ## Offline bundles
 
-Each plugin release gets install-without-internet zips, built by
+Each plugin release gets install-without-internet `.cojudge` files (zips with their own extension, so browsers do not unpack them), built by
 `.github/workflows/offline-bundles.yml` here. A plugin repo opts in with
 `.github/workflows/offline-bundles.yml`:
 
