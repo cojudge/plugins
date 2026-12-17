@@ -63,3 +63,47 @@ jobs:
           done
       - name: Upload to release
         run: gh release upload "$TAG" dist/*.zip --clobber -R "$REPO"
+      - name: Release notes
+        # Adds (or refreshes) a download table between markers in the
+        # release notes; anything else in the notes is kept as written.
+        run: |
+          unzip -p "$(ls dist/*.zip | head -1)" cojudge-plugin.json > manifest.json
+          gh release view "$TAG" -R "$REPO" --json body -q .body > body.md
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const { REPO, TAG } = process.env;
+            const m = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            const START = "<!-- offline-bundles:start -->", END = "<!-- offline-bundles:end -->";
+            const names = {
+              "win32-x64": "Windows (x64)", "win32-arm64": "Windows (ARM)",
+              "darwin-arm64": "macOS (Apple Silicon)", "darwin-x64": "macOS (Intel)",
+              "linux-x64": "Linux (x64)", "linux-arm64": "Linux (ARM)",
+            };
+            const order = Object.keys(names);
+            const mb = (f) => `${(fs.statSync(f).size / 1048576).toFixed(0)} MB`.replace(/^0 MB$/, "< 1 MB");
+            const url = (f) => `https://github.com/${REPO}/releases/download/${TAG}/${f}`;
+            const files = fs.readdirSync("dist").filter((f) => f.endsWith(".zip"));
+            const lines = [START, "## Download for offline install", ""];
+            if (m.kind === "runtime") {
+              lines.push("Pick the zip for the computer that will run Cojudge:", "", "| Computer | Download | Size |", "| --- | --- | --- |");
+              const plat = (f) => f.match(/-((?:linux|darwin|win32)-[a-z0-9]+)\.zip$/)?.[1];
+              files.sort((a, b) => order.indexOf(plat(a)) - order.indexOf(plat(b)));
+              for (const f of files) lines.push(`| ${names[plat(f)] ?? plat(f)} | [${f}](${url(f)}) | ${mb("dist/" + f)} |`);
+              for (const r of m.requires ?? []) {
+                lines.push("", `**Also needed:** ${r.id}${r.for ? ` (${r.for})` : ""}. Download the zip for the same computer from [its latest release](https://github.com/${r.source}/releases/latest) and pick both files together.`);
+              }
+            } else {
+              for (const f of files) lines.push(`**[Download ${m.name} (${mb("dist/" + f)})](${url(f)})**. Works on Windows, macOS and Linux.`);
+            }
+            lines.push(
+              "",
+              "Then in Cojudge: **Plugins → Explore → Install from file…** (or `cojudge plugin install <file>.zip`). No internet needed.",
+            );
+            if (m.kind === "runtime") lines.push("", "<sub>Other files on this release are raw toolchain builds that Cojudge downloads itself; you do not need them.</sub>");
+            lines.push(END);
+            let body = fs.readFileSync("body.md", "utf8").trim();
+            const s = body.indexOf(START), e = body.indexOf(END);
+            if (s !== -1 && e > s) body = (body.slice(0, s) + body.slice(e + END.length)).trim();
+            fs.writeFileSync("body.md", (body ? body + "\n\n" : "") + lines.join("\n") + "\n");
+          '
+          gh release edit "$TAG" -R "$REPO" --notes-file body.md
