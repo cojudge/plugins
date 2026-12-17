@@ -44,7 +44,7 @@
       "name": "Java runtime (Temurin 25)",
       "description": "Eclipse Temurin JDK 25: run and judge Java without Docker. Requires Cojudge 0.13.0 or newer (older versions install it but keep using Docker).",
       "source": "cojudge/runtime-java",
-      "version": "25.0.5",
+      "version": "25.0.5-1",
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-java.png?v=2"
     },
     {
