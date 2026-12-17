@@ -28,11 +28,44 @@ const lines = [START, "## Download for offline install", ""];
 if (m.kind === "runtime") {
   const plat = (f) => f.match(/-((?:linux|darwin|win32)-[a-z0-9]+)\.cojudge$/)?.[1];
   zips.sort((a, b) => order.indexOf(plat(a.name)) - order.indexOf(plat(b.name)));
-  lines.push("Pick the file for the computer that will run Cojudge:", "", "| Computer | Download | Size |", "| --- | --- | --- |");
-  for (const a of zips) lines.push(`| ${names[plat(a.name)] ?? plat(a.name)} | [${a.name}](${url(a.name)}) | ${size(a.size)} |`);
-  for (const r of m.requires ?? []) {
-    lines.push("", `**Also needed:** ${r.id}${r.for ? ` (${r.for})` : ""}. Download the file for the same computer from [its latest release](https://github.com/${r.source}/releases/latest) and pick both files together.`);
+  // Required runtimes (the Java grader): link the matching file from their
+  // latest release in the same row, so nobody leaves with half the set.
+  const reqs = (m.requires ?? []).map((r) => {
+    const latest = JSON.parse(gh("release", "view", "-R", r.source, "--json", "assets,tagName"));
+    const files = new Map();
+    for (const a of latest.assets) {
+      const p = a.name.startsWith(`${r.id}-`) && plat(a.name);
+      if (p) files.set(p, { ...a, url: `https://github.com/${r.source}/releases/download/${latest.tagName}/${a.name}` });
+    }
+    return { ...r, files };
+  });
+  if (reqs.length) {
+    const what = reqs.map((r) => `**${r.id}**${r.for ? ` (${r.for})` : ""}`).join(" and ");
+    lines.push(
+      "> [!IMPORTANT]",
+      `> Download **both files in your row**: this runtime needs ${what}. With only the first file, code runs but answers cannot be checked on a computer without internet.`,
+      "",
+    );
   }
+  lines.push("Pick the row for the computer that will run Cojudge:", "");
+  if (reqs.length) {
+    lines.push("| Computer | Download | Also download | Total |", "| --- | --- | --- | --- |");
+  } else {
+    lines.push("| Computer | Download | Size |", "| --- | --- | --- |");
+  }
+  for (const a of zips) {
+    const p = plat(a.name);
+    const main = `[${a.name}](${url(a.name)})`;
+    if (!reqs.length) {
+      lines.push(`| ${names[p] ?? p} | ${main} | ${size(a.size)} |`);
+      continue;
+    }
+    const extra = reqs.map((r) => r.files.get(p));
+    const also = extra.map((f, i) => (f ? `[${f.name}](${f.url})` : `no ${reqs[i].id} build for ${names[p] ?? p} yet, so answers cannot be checked offline here`)).join("<br>");
+    const total = a.size + extra.reduce((n, f) => n + (f?.size ?? 0), 0);
+    lines.push(`| ${names[p] ?? p} | ${main} | ${also} | ${size(total)} |`);
+  }
+  if (reqs.length) lines.push("", "Select both files together in the file picker (or keep them in one folder for the CLI).");
 } else {
   for (const a of zips) lines.push(`**[Download ${m.name} (${size(a.size)})](${url(a.name)})**. Works on Windows, macOS and Linux.`);
 }
