@@ -55,6 +55,20 @@
       "description": "Run Python without Docker, using a portable CPython 3.11 build (python-build-standalone). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.13.0 or newer.",
       "source": "cojudge/runtime-python",
       "version": "3.11.18"
+    },
+    {
+      "id": "runtime-php",
+      "name": "PHP runtime (PHP 8.4)",
+      "description": "Run PHP without Docker, using a standalone PHP 8.4 CLI build (static-php-cli). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.0 or newer.",
+      "source": "cojudge/runtime-php",
+      "version": "8.4.20"
+    },
+    {
+      "id": "runtime-typescript",
+      "name": "TypeScript runtime (Bun 1.4)",
+      "description": "Run TypeScript without Docker, using Bun, a single-file JavaScript/TypeScript runtime. Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.0 or newer.",
+      "source": "cojudge/runtime-typescript",
+      "version": "1.4.5"
     }
   ]
 }
