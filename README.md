@@ -33,14 +33,16 @@ or Python.
 | [Java](https://github.com/cojudge/runtime-java) | `cojudge plugin install runtime-java` | Eclipse Temurin JDK 25 (about 130 MB download) |
 | [C++](https://github.com/cojudge/runtime-cpp) | `cojudge plugin install runtime-cpp` | Zig 0.17.1 as a self-contained Clang (about 55 MB) |
 | [Python](https://github.com/cojudge/runtime-python) | `cojudge plugin install runtime-python` | Portable CPython 3.11 (about 30 MB) |
+| [PHP](https://github.com/cojudge/runtime-php) | `cojudge plugin install runtime-php` | Standalone PHP 8.4 CLI (about 14 MB) |
+| [TypeScript](https://github.com/cojudge/runtime-typescript) | `cojudge plugin install runtime-typescript` | Bun 1.4 (about 45 MB) |
 
-- Requires Cojudge 0.13.0 or newer. Older versions install a runtime but keep
-  using Docker.
-- Answers are checked by Java code, so `runtime-cpp` and `runtime-python` also
-  install `runtime-java`.
+- Java, C++ and Python need Cojudge 0.13.0 or newer (older versions install
+  them but keep using Docker); PHP and TypeScript need 0.14.0 or newer.
+- Answers are checked by Java code, so the other runtimes also install
+  `runtime-java`.
 - Each language has a Local/Docker switch in the editor. Local runs aren't
   sandboxed and don't report memory use, and the debugger still needs Docker.
-- Other languages (Go, Rust, TypeScript, C#, PHP) still use Docker.
+- Other languages (Go, Rust, C#) still use Docker.
 
 Runtime plugins are built into Cojudge per language, so they aren't something
 you can create for a new language yourself. See
