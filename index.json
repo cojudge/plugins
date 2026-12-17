@@ -96,6 +96,14 @@
       "source": "cojudge/theme-cyberpunk",
       "version": "1.0.1",
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-cyberpunk.png?v=2"
+    },
+    {
+      "id": "theme-lagoon",
+      "name": "Lagoon",
+      "description": "Sandy light background with deep teal accents, with a matching code-editor theme.",
+      "source": "cojudge/theme-lagoon",
+      "version": "1.0.0",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-lagoon.png"
     }
   ]
 }
