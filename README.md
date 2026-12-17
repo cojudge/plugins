@@ -1,16 +1,17 @@
 # Cojudge plugins
 
-Plugins extend [Cojudge](https://github.com/cojudge/cojudge). There are two
+Plugins extend [Cojudge](https://github.com/cojudge/cojudge). There are three
 kinds:
 
 - **Problem packs** add problems and courses.
 - **Runtimes** add a language toolchain so code runs on your computer without
   Docker.
+- **Themes** restyle the app and its code editor.
 
 A plugin is just a GitHub repo, public or private. This repo holds the catalog
 of public plugins (`index.json`: packs under `plugins`, runtimes under
-`runtimes`), which Cojudge shows on its **Plugins → Explore** page and in
-`cojudge plugin search`.
+`runtimes`, themes under `themes`), which Cojudge shows on its
+**Plugins → Explore** page and in `cojudge plugin search`.
 
 ## Official problem packs
 
@@ -48,6 +49,23 @@ Runtime plugins are built into Cojudge per language, so they aren't something
 you can create for a new language yourself. See
 [`docs/PLUGINS.md`](https://github.com/cojudge/cojudge/blob/main/docs/PLUGINS.md#runtime-plugins-run-code-without-docker)
 for the format.
+
+## Official themes
+
+A theme plugin carries no code: `theme.json` holds CSS variable overrides and
+a Monaco editor theme, and Cojudge validates every value before anything
+reaches the page. Themes apply immediately, with no restart, and can be
+disabled or uninstalled like any other plugin.
+
+| Theme | Install | Look |
+|---|---|---|
+| [Neon](https://github.com/cojudge/theme-neon) | `cojudge plugin install theme-neon` | Cyan, magenta and electric green on near-black |
+
+Theme packs need a Cojudge version that supports them (0.15.0 or newer); update
+Cojudge first. To write your own, see
+[`docs/PLUGINS.md`](https://github.com/cojudge/cojudge/blob/main/docs/PLUGINS.md#theme-plugins)
+— a theme is a manifest plus one `theme.json`, and it can be tested by
+installing the folder directly.
 
 ## Managing plugins
 
