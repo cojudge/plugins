@@ -26,7 +26,7 @@
       "source": "cojudge/leetcode-1000",
       "version": "1.1.0",
       "problems": 950,
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/leetcode-1000.png?v=2"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/leetcode-1000.png?v=3"
     },
     {
       "id": "cses",
@@ -35,7 +35,7 @@
       "source": "cojudge/cses",
       "version": "0.2.1",
       "problems": 394,
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/cses.png?v=2"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/cses.png?v=3"
     }
   ],
   "runtimes": [
@@ -61,7 +61,7 @@
       "description": "Run Python without Docker, using a portable CPython 3.11 build (python-build-standalone). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.13.0 or newer.",
       "source": "cojudge/runtime-python",
       "version": "3.11.18",
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-python.png?v=2"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-python.png?v=3"
     },
     {
       "id": "runtime-php",
@@ -87,7 +87,7 @@
       "description": "Cyan, magenta and electric green on near-black, with a matching code-editor theme.",
       "source": "cojudge/theme-neon",
       "version": "1.0.1",
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-neon.png?v=2"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-neon.png?v=3"
     }
   ]
 }
