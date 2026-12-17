@@ -218,3 +218,31 @@ entry; share the `owner/repo` with your team instead.
   [`docs/PLUGINS.md`](https://github.com/cojudge/cojudge/blob/main/docs/PLUGINS.md)
 - To use a different catalog, set `COJUDGE_PLUGIN_INDEX` to a URL or a local
   file path.
+
+## Offline bundles
+
+Each plugin release gets install-without-internet zips, built by
+`.github/workflows/offline-bundles.yml` here. A plugin repo opts in with
+`.github/workflows/offline-bundles.yml`:
+
+```yaml
+name: Offline bundles
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to (re)build
+        required: true
+permissions:
+  contents: write
+jobs:
+  bundles:
+    uses: cojudge/plugins/.github/workflows/offline-bundles.yml@main
+    with:
+      tag: ${{ github.event.release.tag_name || inputs.tag }}
+```
+
+The release tag must match the catalog version (`v<version>`): the Explore
+page's "Offline download" link points at `releases/tag/v<version>`.

@@ -1,0 +1,65 @@
+# Builds offline install zips for a Cojudge plugin release and attaches
+# them to it. Called from each plugin repo (see README.md):
+#   problem packs / themes -> <id>-<version>.zip
+#   runtimes               -> <id>-<version>-<platform>.zip, one per platform,
+#                             toolchain inside (sha256-checked against the manifest)
+# Every zip carries icon.png (the catalog thumbnail), so installed plugins
+# show their icon offline.
+name: Offline bundles
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to build (e.g. v1.0.0)
+        type: string
+        required: true
+      cojudge-ref:
+        description: cojudge/cojudge ref providing `plugin pack`
+        type: string
+        default: feat/offline-plugin-install
+
+permissions:
+  contents: write
+
+jobs:
+  bundles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cojudge/cojudge
+          ref: ${{ inputs.cojudge-ref }}
+          path: cojudge
+          sparse-checkout: bin/lib
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pack
+        # plugins.js is dependency-free: no npm install needed. Packing from
+        # owner/repo@tag (not the checkout) records the GitHub source in each
+        # bundle, so installs from it can be upgraded online later.
+        run: |
+          mkdir -p dist
+          node --input-type=module -e '
+            const m = await import(process.cwd() + "/cojudge/bin/lib/plugins.js");
+            const src = `${process.env.REPO}@${process.env.TAG}`;
+            const files = await m.pack(src, { outDir: "dist", targets: ["all"], withRequires: false, log: console.log });
+            if (!files.length) throw new Error("no bundles written");
+          '
+        env:
+          COJUDGE_PLUGINS_DIR: ${{ runner.temp }}/plugins
+      - name: Check bundles
+        run: |
+          ls -la dist
+          for z in dist/*.zip; do
+            unzip -l "$z" | grep -q ' icon.png$' || { echo "::error::$z has no icon.png"; exit 1; }
+            unzip -l "$z" | grep -q ' cojudge-plugin.json$' || { echo "::error::$z has no manifest"; exit 1; }
+          done
+      - name: Upload to release
+        run: gh release upload "$TAG" dist/*.zip --clobber -R "$REPO"
