@@ -1,7 +1,7 @@
 # Builds offline install zips for a Cojudge plugin release and attaches
 # them to it. Called from each plugin repo (see README.md):
-#   problem packs / themes -> <id>-<version>.zip
-#   runtimes               -> <id>-<version>-<platform>.zip, one per platform,
+#   problem packs / themes -> <id>-<version>.cojudge
+#   runtimes               -> <id>-<version>-<platform>.cojudge, one per platform,
 #                             toolchain inside (sha256-checked against the manifest)
 # Every zip carries icon.png (the catalog thumbnail), so installed plugins
 # show their icon offline.
@@ -57,12 +57,12 @@ jobs:
       - name: Check bundles
         run: |
           ls -la dist
-          for z in dist/*.zip; do
+          for z in dist/*.cojudge; do
             unzip -l "$z" | grep -q ' icon.png$' || { echo "::error::$z has no icon.png"; exit 1; }
             unzip -l "$z" | grep -q ' cojudge-plugin.json$' || { echo "::error::$z has no manifest"; exit 1; }
           done
       - name: Upload to release
-        run: gh release upload "$TAG" dist/*.zip --clobber -R "$REPO"
+        run: gh release upload "$TAG" dist/*.cojudge --clobber -R "$REPO"
       - name: Release notes
         # Download table in the release notes (scripts/release-notes.mjs in
         # cojudge/plugins; run it by hand to refresh notes without rebuilding).
