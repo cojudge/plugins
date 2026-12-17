@@ -70,5 +70,14 @@
       "source": "cojudge/runtime-typescript",
       "version": "1.4.5"
     }
+  ],
+  "themes": [
+    {
+      "id": "theme-neon",
+      "name": "Neon",
+      "description": "Cyan, magenta and electric green on near-black, with a matching code-editor theme.",
+      "source": "cojudge/theme-neon",
+      "version": "1.0.0"
+    }
   ]
 }
