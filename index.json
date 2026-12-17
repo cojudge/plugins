@@ -8,7 +8,7 @@
       "source": "cojudge/basic-50",
       "version": "1.0.0",
       "problems": 50,
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/basic-50.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/basic-50.png?v=2"
     },
     {
       "id": "neetcode-250",
@@ -17,7 +17,7 @@
       "source": "cojudge/neetcode-250",
       "version": "1.0.0",
       "problems": 250,
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/neetcode-250.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/neetcode-250.png?v=2"
     },
     {
       "id": "leetcode-1000",
@@ -26,7 +26,7 @@
       "source": "cojudge/leetcode-1000",
       "version": "1.1.0",
       "problems": 950,
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/leetcode-1000.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/leetcode-1000.png?v=2"
     },
     {
       "id": "cses",
@@ -35,7 +35,7 @@
       "source": "cojudge/cses",
       "version": "0.2.1",
       "problems": 394,
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/cses.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/cses.png?v=2"
     }
   ],
   "runtimes": [
@@ -45,7 +45,7 @@
       "description": "Eclipse Temurin JDK 25: run and judge Java without Docker. Requires Cojudge 0.13.0 or newer (older versions install it but keep using Docker).",
       "source": "cojudge/runtime-java",
       "version": "25.0.5",
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-java.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-java.png?v=2"
     },
     {
       "id": "runtime-cpp",
@@ -53,7 +53,7 @@
       "description": "Compile and run C++ without Docker, using Zig as a self-contained Clang toolchain. Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.13.0 or newer.",
       "source": "cojudge/runtime-cpp",
       "version": "0.17.1",
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-cpp.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-cpp.png?v=2"
     },
     {
       "id": "runtime-python",
@@ -61,7 +61,7 @@
       "description": "Run Python without Docker, using a portable CPython 3.11 build (python-build-standalone). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.13.0 or newer.",
       "source": "cojudge/runtime-python",
       "version": "3.11.18",
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-python.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-python.png?v=2"
     },
     {
       "id": "runtime-php",
@@ -69,7 +69,7 @@
       "description": "Run PHP without Docker, using a standalone PHP 8.4 CLI build (static-php-cli). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.0 or newer.",
       "source": "cojudge/runtime-php",
       "version": "8.4.20",
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-php.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-php.png?v=2"
     },
     {
       "id": "runtime-typescript",
@@ -77,7 +77,7 @@
       "description": "Run TypeScript without Docker, using Bun, a single-file JavaScript/TypeScript runtime. Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.0 or newer.",
       "source": "cojudge/runtime-typescript",
       "version": "1.4.5",
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-typescript.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-typescript.png?v=2"
     }
   ],
   "themes": [
@@ -87,7 +87,7 @@
       "description": "Cyan, magenta and electric green on near-black, with a matching code-editor theme.",
       "source": "cojudge/theme-neon",
       "version": "1.0.1",
-      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-neon.png"
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-neon.png?v=2"
     }
   ]
 }
