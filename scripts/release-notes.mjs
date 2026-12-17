@@ -36,7 +36,7 @@ if (m.kind === "runtime") {
 } else {
   for (const a of zips) lines.push(`**[Download ${m.name} (${size(a.size)})](${url(a.name)})**. Works on Windows, macOS and Linux.`);
 }
-lines.push("", "Then in Cojudge: **Plugins → Explore → Install from file…** (or `cojudge plugin install <file>.cojudge`). No internet needed.");
+lines.push("", "Then in Cojudge: **Plugins → Explore → Install from .cojudge file…** (or `cojudge plugin install <file>.cojudge`). No internet needed.");
 if (m.kind === "runtime" && rel.assets.some((a) => !zips.includes(a))) {
   lines.push("", "<sub>Other files on this release are raw toolchain builds that Cojudge downloads itself; you do not need them.</sub>");
 }
