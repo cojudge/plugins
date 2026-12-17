@@ -201,9 +201,13 @@ To have your pack show up in **Plugins → Explore** and install by id
   "description": "One or two sentences.",
   "source": "your-name/my-pack",
   "version": "1.0.0",
-  "problems": 42
+  "problems": 42,
+  "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/my-pack.png"
 }
 ```
+
+`thumbnail` is optional: a square (256×256) PNG shown on the pack's card in
+Explore and Installed. Keep it under `thumbnails/` in this repo by that URL.
 
 `id` must match `cojudge-plugin.json`. Private packs don't need a catalog
 entry; share the `owner/repo` with your team instead.

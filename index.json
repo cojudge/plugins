@@ -7,7 +7,8 @@
       "description": "50 original introductory problems for new programmers: if/else, loops, arrays, strings, nested loops and recursion. Start here before Blind 75.",
       "source": "cojudge/basic-50",
       "version": "1.0.0",
-      "problems": 50
+      "problems": 50,
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/basic-50.png"
     },
     {
       "id": "neetcode-250",
@@ -15,7 +16,8 @@
       "description": "NeetCode 150 plus 100 more problems across the same patterns: arrays & hashing through bit manipulation.",
       "source": "cojudge/neetcode-250",
       "version": "1.0.0",
-      "problems": 250
+      "problems": 250,
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/neetcode-250.png"
     },
     {
       "id": "leetcode-1000",
@@ -23,7 +25,8 @@
       "description": "A 950-problem archive grouped by pattern: arrays & hashing, union find, segment tree, prefix sum, simulation, design and more.",
       "source": "cojudge/leetcode-1000",
       "version": "1.1.0",
-      "problems": 950
+      "problems": 950,
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/leetcode-1000.png"
     },
     {
       "id": "cses",
@@ -31,7 +34,8 @@
       "description": "394 problems from the CSES Problem Set as stdin/stdout problems, organised by section from introductory to additional problems, each with original tests, a reference solution and an editorial.",
       "source": "cojudge/cses",
       "version": "0.2.1",
-      "problems": 394
+      "problems": 394,
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/cses.png"
     }
   ],
   "runtimes": [
@@ -40,35 +44,40 @@
       "name": "Java runtime (Temurin 25)",
       "description": "Eclipse Temurin JDK 25: run and judge Java without Docker. Requires Cojudge 0.13.0 or newer (older versions install it but keep using Docker).",
       "source": "cojudge/runtime-java",
-      "version": "25.0.5"
+      "version": "25.0.5",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-java.png"
     },
     {
       "id": "runtime-cpp",
       "name": "C++ runtime (Zig 0.17.1 / Clang)",
       "description": "Compile and run C++ without Docker, using Zig as a self-contained Clang toolchain. Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.13.0 or newer.",
       "source": "cojudge/runtime-cpp",
-      "version": "0.17.1"
+      "version": "0.17.1",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-cpp.png"
     },
     {
       "id": "runtime-python",
       "name": "Python runtime (CPython 3.11)",
       "description": "Run Python without Docker, using a portable CPython 3.11 build (python-build-standalone). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.13.0 or newer.",
       "source": "cojudge/runtime-python",
-      "version": "3.11.18"
+      "version": "3.11.18",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-python.png"
     },
     {
       "id": "runtime-php",
       "name": "PHP runtime (PHP 8.4)",
       "description": "Run PHP without Docker, using a standalone PHP 8.4 CLI build (static-php-cli). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.0 or newer.",
       "source": "cojudge/runtime-php",
-      "version": "8.4.20"
+      "version": "8.4.20",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-php.png"
     },
     {
       "id": "runtime-typescript",
       "name": "TypeScript runtime (Bun 1.4)",
       "description": "Run TypeScript without Docker, using Bun, a single-file JavaScript/TypeScript runtime. Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.0 or newer.",
       "source": "cojudge/runtime-typescript",
-      "version": "1.4.5"
+      "version": "1.4.5",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-typescript.png"
     }
   ],
   "themes": [
@@ -77,7 +86,8 @@
       "name": "Neon",
       "description": "Cyan, magenta and electric green on near-black, with a matching code-editor theme.",
       "source": "cojudge/theme-neon",
-      "version": "1.0.1"
+      "version": "1.0.1",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-neon.png"
     }
   ]
 }
