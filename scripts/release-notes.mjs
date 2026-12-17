@@ -13,7 +13,10 @@ const m = JSON.parse(Buffer.from(JSON.parse(gh("api", `repos/${REPO}/contents/co
 
 const START = "<!-- offline-bundles:start -->", END = "<!-- offline-bundles:end -->";
 const names = {
-  "win32-x64": "Windows (x64)", "win32-arm64": "Windows (ARM)",
+  // The Windows app is x64 (it runs emulated on ARM PCs and asks for
+  // win32-x64 files); win32-arm64 is only for a native ARM64 Node (dev, CLI).
+  "win32-x64": "Windows: x64 PCs, and the Cojudge app on ARM PCs",
+  "win32-arm64": "Windows ARM64, native Node only (dev / CLI, not the app)",
   "darwin-arm64": "macOS (Apple Silicon)", "darwin-x64": "macOS (Intel)",
   "linux-x64": "Linux (x64)", "linux-arm64": "Linux (ARM)",
 };
