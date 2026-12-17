@@ -13,7 +13,7 @@ const m = JSON.parse(Buffer.from(JSON.parse(gh("api", `repos/${REPO}/contents/co
 
 const START = "<!-- offline-bundles:start -->", END = "<!-- offline-bundles:end -->";
 const names = {
-  "win32-x64": "Windows (x64)", "win32-arm64": "Windows (ARM)",
+  "win32-x64": "Windows (x64 and ARM)", "win32-arm64": "Windows (ARM)",
   "darwin-arm64": "macOS (Apple Silicon)", "darwin-x64": "macOS (Intel)",
   "linux-x64": "Linux (x64)", "linux-arm64": "Linux (ARM)",
 };
@@ -28,6 +28,12 @@ const lines = [START, "## Download for offline install", ""];
 if (m.kind === "runtime") {
   const plat = (f) => f.match(/-((?:linux|darwin|win32)-[a-z0-9]+)\.cojudge$/)?.[1];
   zips.sort((a, b) => order.indexOf(plat(a.name)) - order.indexOf(plat(b.name)));
+  // Cojudge for Windows is an x64 app; on ARM PCs it runs emulated and asks
+  // for win32-x64 files, so the arm64 ones would be rejected. They stay on
+  // the release (a native arm64 Node CLI can use them) but not in the table.
+  if (zips.some((a) => plat(a.name) === "win32-x64")) {
+    for (let i = zips.length - 1; i >= 0; i--) if (plat(zips[i].name) === "win32-arm64") zips.splice(i, 1);
+  }
   // Required runtimes (the Java grader): link the matching file from their
   // latest release in the same row, so nobody leaves with half the set.
   const reqs = (m.requires ?? []).map((r) => {
