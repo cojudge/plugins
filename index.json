@@ -86,6 +86,22 @@
       "source": "cojudge/runtime-go",
       "version": "1.27.5",
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-go.png?v=1"
+    },
+    {
+      "id": "runtime-csharp",
+      "name": "C# runtime (.NET 10)",
+      "description": "Run C# without Docker, using the official .NET 10 SDK. Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.11 or newer.",
+      "source": "cojudge/runtime-csharp",
+      "version": "10.0.405",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-csharp.png?v=1"
+    },
+    {
+      "id": "runtime-rust",
+      "name": "Rust runtime (Rust 1.100)",
+      "description": "Run Rust without Docker, using the official Rust toolchain with a bundled linker (no Xcode or C compiler needed). Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.11 or newer.",
+      "source": "cojudge/runtime-rust",
+      "version": "1.100.1",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-rust.png?v=1"
     }
   ],
   "themes": [
