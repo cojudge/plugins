@@ -86,7 +86,7 @@
       "name": "Neon",
       "description": "Cyan, magenta and electric green on near-black, with a matching code-editor theme.",
       "source": "cojudge/theme-neon",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-neon.png?v=4"
     },
     {
