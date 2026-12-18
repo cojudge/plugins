@@ -102,7 +102,7 @@
       "name": "Lagoon",
       "description": "Sandy light background with deep teal accents, with a matching code-editor theme.",
       "source": "cojudge/theme-lagoon",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-lagoon.png"
     }
   ]
