@@ -78,6 +78,14 @@
       "source": "cojudge/runtime-typescript",
       "version": "1.4.5",
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-typescript.png?v=2"
+    },
+    {
+      "id": "runtime-go",
+      "name": "Go runtime (Go 1.27)",
+      "description": "Run Go without Docker, using the official Go toolchain. Checking answers also needs the grader (runtime-java), installed alongside. Requires Cojudge 0.14.10 or newer.",
+      "source": "cojudge/runtime-go",
+      "version": "1.27.5",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/runtime-go.png?v=1"
     }
   ],
   "themes": [

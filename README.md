@@ -36,9 +36,11 @@ or Python.
 | [Python](https://github.com/cojudge/runtime-python) | `cojudge plugin install runtime-python` | Portable CPython 3.11 (about 30 MB) |
 | [PHP](https://github.com/cojudge/runtime-php) | `cojudge plugin install runtime-php` | Standalone PHP 8.4 CLI (about 14 MB) |
 | [TypeScript](https://github.com/cojudge/runtime-typescript) | `cojudge plugin install runtime-typescript` | Bun 1.4 (about 45 MB) |
+| [Go](https://github.com/cojudge/runtime-go) | `cojudge plugin install runtime-go` | Official Go 1.27 toolchain (about 70 MB) |
 
 - Java, C++ and Python need Cojudge 0.13.0 or newer (older versions install
-  them but keep using Docker); PHP and TypeScript need 0.14.0 or newer.
+  them but keep using Docker); PHP and TypeScript need 0.14.0 or newer;
+  Go needs 0.14.10 or newer.
 - Answers are checked by Java code, so the other runtimes also install
   `runtime-java`.
 - Each language has a Local/Docker switch in the editor. Local runs aren't
