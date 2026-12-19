@@ -15,7 +15,7 @@
       "name": "NeetCode 250",
       "description": "NeetCode 150 plus 100 more problems across the same patterns: arrays & hashing through bit manipulation.",
       "source": "cojudge/neetcode-250",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "problems": 250,
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/neetcode-250.png?v=2"
     },
