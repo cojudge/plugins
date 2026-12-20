@@ -128,6 +128,14 @@
       "source": "cojudge/theme-lagoon",
       "version": "1.0.1",
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-lagoon.png"
+    },
+    {
+      "id": "theme-dark-high-contrast",
+      "name": "Dark High Contrast",
+      "description": "White category headings, progress counts and secondary text on the familiar dark background.",
+      "source": "cojudge/theme-dark-high-contrast",
+      "version": "1.0.0",
+      "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/theme-dark-high-contrast.png"
     }
   ]
 }
