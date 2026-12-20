@@ -63,6 +63,7 @@ disabled or uninstalled like any other plugin.
 | Theme | Install | Look |
 |---|---|---|
 | [Neon](https://github.com/cojudge/theme-neon) | `cojudge plugin install theme-neon` | Cyan, magenta and electric green on near-black |
+| [Dark High Contrast](https://github.com/cojudge/theme-dark-high-contrast) | `cojudge plugin install theme-dark-high-contrast` | White category headings, counts and secondary text on dark backgrounds |
 
 Theme packs need a Cojudge version that supports them (0.15.0 or newer); update
 Cojudge first. To write your own, see
