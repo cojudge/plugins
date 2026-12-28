@@ -21,6 +21,7 @@ of public plugins (`index.json`: packs under `plugins`, runtimes under
 | [NeetCode 250](https://github.com/cojudge/neetcode-250) | `cojudge plugin install neetcode-250` | NeetCode 150 plus 100 more |
 | [LeetCode 1000](https://github.com/cojudge/leetcode-1000) | `cojudge plugin install leetcode-1000` | 950-problem archive grouped by pattern |
 | [CSES Problem Set](https://github.com/cojudge/cses) | `cojudge plugin install cses` | 394 stdin/stdout problems from the CSES Problem Set |
+| [SQL 50](https://github.com/cojudge/sql-50) | `cojudge plugin install sql-50` | 50 SQLite problems for Cojudge 0.17.0 or newer |
 
 ## Official runtimes
 

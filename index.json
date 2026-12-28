@@ -36,6 +36,14 @@
       "version": "0.2.2",
       "problems": 394,
       "thumbnail": "https://raw.githubusercontent.com/cojudge/plugins/main/thumbnails/cses.png?v=3"
+    },
+    {
+      "id": "sql-50",
+      "name": "SQL 50",
+      "description": "Practice the first 50 free LeetCode Database problems by ID using SQLite. Requires Cojudge 0.17.0 or newer.",
+      "source": "cojudge/sql-50",
+      "version": "1.0.0",
+      "problems": 50
     }
   ],
   "runtimes": [
